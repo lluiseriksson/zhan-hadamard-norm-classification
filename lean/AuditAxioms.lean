@@ -1,0 +1,20 @@
+import ZhanHadamard
+
+#print axioms ZhanHadamard.cauchy_schwarz_fin
+#print axioms ZhanHadamard.cauchy_schwarz_mat
+#print axioms ZhanHadamard.zhan_entrywise_am_gm_identity
+#print axioms ZhanHadamard.zhan_entrywise_am_gm_all_dim
+#print axioms ZhanHadamard.zhan_am_gm_equality_iff
+#print axioms ZhanHadamard.zhan_trace_equality_all_dim
+#print axioms ZhanHadamard.zhan_nonneg_trace_domination_all_m
+#print axioms ZhanHadamard.modulus_power_entrywise_le
+#print axioms ZhanHadamard.zhan_modulus_trace_domination_all_m
+#print axioms ZhanHadamard.zhan_frobenius_all_dim
+#print axioms ZhanHadamard.tridiag_power_vanishing
+#print axioms ZhanHadamard.pathGram_corner_power_zero
+#print axioms ZhanHadamard.dim3_dn_newton_nonneg_core
+#print axioms ZhanHadamard.signed_3x3_witness_complete
+#print axioms ZhanHadamard.nonneg_3x3_kyfan2_certificate
+#print axioms ZhanHadamard.kyfan_direct_sum_all_k
+#print axioms ZhanHadamard.pow_27_gt_pow_25
+#print axioms ZhanHadamard.tensor_blowup_unbounded

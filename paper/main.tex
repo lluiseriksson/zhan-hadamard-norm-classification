@@ -40,21 +40,21 @@
 \begin{abstract}
 In 2007, Xingzhi Zhan conjectured that for every dimension $n \ge 1$, every pair of square complex matrices $A, B \in M_n(\C)$, and every unitarily invariant norm $\|\cdot\|$,
 \[
-\|(A \circ B)(A \circ B)^*\| \le \|(A \circ \bar{A})(B \circ \bar{B})^*\|,
+\|M_1(A, B)\| \le \|M_2(A, B)\|,
 \]
-where $\circ$ denotes the Hadamard (entrywise) product. Kun Du (2010) verified this inequality for the spectral, trace, and Frobenius norms, leaving all remaining unitarily invariant norms open.
+where $M_1(A, B) := (A \circ B)(A \circ B)^*$, $M_2(A, B) := (A \circ \bar{A})(B \circ \bar{B})^*$, and $\circ$ denotes the Hadamard product. Kun Du (2010) proved this inequality for the spectral, trace, and Frobenius norms, leaving all other unitarily invariant norms open.
 
-We classify Zhan's conjecture across all Schatten $p$-norms, all Ky Fan $k$-norms, and fixed dimensions, revealing a sharp arithmetic and dimensional phase transition:
+We refute Zhan's conjecture in general and classify its validity across all Schatten $p$-norms, all Ky Fan $k$-norms, and fixed dimensions:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-\item \textbf{Global Schatten-$p$ Classification.} Across all dimensions $n \ge 1$ and all $A, B \in M_n(\C)$ (and equally when restricted to entrywise nonnegative matrices $A, B \in M_n(\R_{\ge 0})$), Zhan's inequality holds for the Schatten $p$-norm $\|\cdot\|_p$ \emph{if and only if} $p \in \N \cup \{\infty\}$ (where $\N = \{1, 2, 3, \dots\}$). On the positive side, a unified proof via entrywise modulus trace domination, a symmetrized sum-of-squares AM-GM identity, and Schatten H\"older extends Du's $\{1, 2, \infty\}$ results to every positive integer $p = m \in \N$, together with a complete characterization of the equality sets $E_m(n)$ for every $m \ge 2$, proving the exact hierarchy $E_2(n) \supsetneq E_3(n) \supsetneq \dots \supsetneq E_n(n) = E_{n+1}(n) = \dots$. On the negative side, for every non-integer $p \in (1, \infty) \setminus \N$ with $d = \lceil p \rceil \ge 2$, the $(d+1) \times (d+1)$ entrywise nonnegative path-bidiagonal family $R_d(t) = [X_d \mid t e_1]$, $S_d(t) = [X_d \mid t e_{d+1}]$ refutes the inequality via the closed-form Stieltjes resolvent derivative
+\item \textbf{Global Schatten-$p$ Classification.} Across all dimensions $n \ge 1$ and all $A, B \in M_n(\C)$ (and equally over entrywise nonnegative matrices $M_n(\R_{\ge 0})$), $\|M_1\|_p \le \|M_2\|_p$ holds \emph{if and only if} $p \in \N \cup \{\infty\}$ ($\N = \{1, 2, 3, \dots\}$). For every integer $m \in \N$, a unified proof via modulus trace domination, a symmetrized sum-of-squares AM-GM identity, and Schatten H\"older extends Du's $\{1, 2, \infty\}$ results, and for every $m \ge 2$ we characterize the equality sets $E_m(n)$, proving the exact hierarchy $E_2(n) \supsetneq \dots \supsetneq E_n(n) = E_{n+1}(n) = \cdots$. For every non-integer $p \in (1, \infty) \setminus \N$ with $d = \lceil p \rceil \ge 2$, the $(d+1) \times (d+1)$ nonnegative path-bidiagonal family $R_d(t) = [X_d \mid t e_1]$, $S_d(t) = [X_d \mid t e_{d+1}]$ refutes the inequality via the Stieltjes resolvent derivative
 \[
 \left.\frac{d}{du}\right|_{u=0^+} \|M_2(u)\|_p^p = p\,(M_1^{p-1})_{1,d+1} = -\frac{p\sin(\pi(p-d+1))}{\pi}\int_0^\infty \frac{s^{p-1}}{\det(M_1 + s I)}\,ds < 0.
 \]
-Kronecker tensorization yields polynomial blowup $\ge c_p n^{\gamma_p} \to \infty$, proving that no finite multiplicative constant can salvage the inequality for any non-integer $p$.
-\item \textbf{Exact Fixed-Dimension Phase Diagrams.} For $n \le 2$, Zhan's conjecture holds for \emph{every} unitarily invariant norm. For every fixed $n \ge 2$ over $M_n(\R_{\ge 0})$, Zhan's Schatten-$p$ inequality holds \emph{if and only if} $p \in \{1, 2, \dots, n-2\} \cup [n-1, \infty]$, establishing the exact minimum violation dimension $n_{\min}(p) = \lceil p \rceil + 1$ and linking our symmetrized AM-GM engine to the Johnson, Lins, and Walch (2011) and Guillot, Khare, and Rajaratnam (2013) critical exponent $n-2$ for conventional powers of doubly nonnegative matrices. For $n = 3$ over \emph{all complex matrices} $M_3(\C)$, we prove that the inequality holds \emph{if and only if} $p \in \{1\} \cup [2, \infty]$, via a three-vector Karamata and Laguerre-Descartes moment theorem and an elementary Newton divided-difference proof of $\DN_3$ power positivity. As a corollary, the entrywise modulus inequality $\|X\|_q \le \|\absmat{X}\|_q$ holds on $M_3(\C)$ \emph{if and only if} $q \in \{2\} \cup [4, \infty]$.
-\item \textbf{Complete Ky Fan $k$-Norm Classification.} For every $n \ge 1$ and $1 \le k \le n$, Zhan's inequality for the Ky Fan $k$-norm $\|\cdot\|_{(k)}$ holds on $M_n(\C)$ (and equally on $M_n(\R_{\ge 0})$) \emph{if and only if} $k \in \{1, n\}$. We exhibit minimal-dimension $3 \times 3$ witnesses in $\{0, \pm 1\}$ (ratio $6/5$) and $\{0, 1\}$ (certified rationally via $(\sigma_1+\sigma_2)^2 < 54871/3600 < 16$), extend them to all $2 \le k \le n-1$, prove polynomial blowup $\ge (27/25)^{r/3} = n^{\frac{1}{3}\log_3(27/25)}$ (with exact large-deviation exponent $\approx 0.024699$) for $n = 3^r, k = 2^r$, and establish the universal upper bound $\min(k, n/k) \le \sqrt{n}$.
+Kronecker tensorization yields polynomial blowup $\ge c_p n^{\gamma_p} \to \infty$, ruling out any universal constant factor for non-integer $p$.
+\item \textbf{Fixed-Dimension Phase Diagrams.} For $n \le 2$, the conjecture holds for every unitarily invariant norm. For every fixed $n \ge 2$ over $M_n(\R_{\ge 0})$, $\|M_1\|_p \le \|M_2\|_p$ holds \emph{if and only if} $p \in \{1, \dots, n-2\} \cup [n-1, \infty]$, giving the exact nonnegative minimum violation dimension $n_{\min}(p) = \lceil p \rceil + 1$ via the critical exponent $n-2$ for conventional powers of doubly nonnegative matrices (Johnson, Lins, and Walch 2011; Guillot, Khare, and Rajaratnam 2013). For $n = 3$ over \emph{all complex matrices} $M_3(\C)$, we prove validity \emph{if and only if} $p \in \{1\} \cup [2, \infty]$, with the corollary that $\|X\|_q \le \|\absmat{X}\|_q$ holds on $M_3(\C)$ \emph{if and only if} $q \in \{2\} \cup [4, \infty]$.
+\item \textbf{Ky Fan $k$-Norm Classification.} For every $n \ge 1$ and $1 \le k \le n$, $\|M_1\|_{(k)} \le \|M_2\|_{(k)}$ holds on $M_n(\C)$ (and equally on $M_n(\R_{\ge 0})$) \emph{if and only if} $k \in \{1, n\}$. We construct minimal-dimension $3 \times 3$ witnesses in $\{0, \pm 1\}$ (ratio $6/5$) and $\{0, 1\}$, extend them to all $2 \le k \le n-1$, prove polynomial blowup $\ge (27/25)^{r/3}$ with exact asymptotic exponent $\approx 0.024699$ for $X_{\mathrm{sign}}^{\otimes r}$ at $k = 2^r$, and establish the universal upper bound $\min(k, n/k) \le \sqrt{n}$.
 \end{enumerate}
-Algebraic cores (over $\Z$), tridiagonal vanishing laws, and exact rational refutation certificates are verified in pure \texttt{Init}-only Lean 4.36.0 (20 audited theorems, axioms within $\{\mathrm{propext}, \mathrm{Quot.sound}\}$) alongside a zero-float exact-$\Q$ verifier and 60-digit \texttt{mpmath} checks.
+Integer algebraic cores, tridiagonal vanishing laws, and exact rational certificates are verified in pure \texttt{Init}-only Lean 4.36.0 (20 audited theorems, axioms within $\{\mathrm{propext}, \mathrm{Quot.sound}\}$) alongside a zero-float exact-$\Q$ verifier and 60-digit \texttt{mpmath} checks.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -69,7 +69,7 @@ C := A \circ B, \qquad M_1(A, B) := C C^*, \qquad M_2(A, B) := (A \circ \bar{A})
 \end{equation}
 where $U = A \circ \bar{A} = (|a_{ij}|^2) \in M_n(\R_{\ge 0})$ and $V = B \circ \bar{B} = (|b_{ij}|^2) \in M_n(\R_{\ge 0})$ are real entrywise nonnegative matrices. Notice that $M_1$ is always Hermitian positive semidefinite, whereas $M_2 = U V^T$ is entrywise nonnegative but in general non-symmetric and non-normal.
 
-Kun Du~\cite{Du2010} proved~\eqref{eq:zhan} for the spectral norm $\|\cdot\|_\infty$ (showing it strictly refines earlier spectral bounds for Hadamard products), the trace norm $\|\cdot\|_1$, and the Frobenius norm $\|\cdot\|_2$. A citation audit of~\cite{Du2010} across CrossRef and OpenAlex confirms that subsequent published work (notably Huang~\cite{Huang2011}) investigated spectral radius and spectral norm inequalities for nonnegative Hadamard products, leaving~\eqref{eq:zhan} open for every Schatten $p$-norm with $p \notin \{1, 2, \infty\}$ and every intermediate Ky Fan $k$-norm with $2 \le k \le n - 1$.
+Kun Du~\cite{Du2010} proved~\eqref{eq:zhan} for the spectral norm $\|\cdot\|_\infty$ (showing it strictly refines earlier spectral bounds for Hadamard products), the trace norm $\|\cdot\|_1$, and the Frobenius norm $\|\cdot\|_2$. Subsequent work in this line (notably Huang~\cite{Huang2011}) focused on spectral radius and spectral norm inequalities for Hadamard products of nonnegative matrices. On the other hand, as explained in Section~\ref{sec:intro}, the diagonal specialization $A = B = X^{\circ 1/2}$ connects~\eqref{eq:zhan} to Simon's pointwise domination problem for Schatten classes~\cite{Simon1981,Simon2005}, while the nonnegative case links~\eqref{eq:zhan} to the critical exponent theory for conventional powers of doubly nonnegative matrices~\cite{MW1979,JLW2011,GKR2013}. To the best of our knowledge, the status of~\eqref{eq:zhan} for general Schatten $p$-norms ($p \notin \{1, 2, \infty\}$) and intermediate Ky Fan $k$-norms ($2 \le k \le n - 1$) remained open prior to the present work.
 
 \subsection{Summary of Main Results}
 
@@ -116,7 +116,7 @@ Let $n \ge 1$ be a fixed dimension.
 \[
 p \in \{1, 2, \dots, n-2\} \cup [n-1, \infty].
 \]
-Equivalently, for every non-integer $p \in (1, \infty) \setminus \N$, the minimum dimension in which~\eqref{eq:zhan} fails over $M_n(\R_{\ge 0})$ is exactly $n_{\min}(p) = \lceil p \rceil + 1$.
+In particular, for every non-integer $p \in (1, \infty) \setminus \N$, the minimum dimension in which~\eqref{eq:zhan} fails over $M_n(\R_{\ge 0})$ is exactly $n_{\min}(p) = \lceil p \rceil + 1$.
 \item \textbf{Dimension $n = 3$ over All Complex Matrices $M_3(\C)$.} For $n = 3$ and every $p \in [1, \infty]$, $\|M_1(A, B)\|_p \le \|M_2(A, B)\|_p$ holds for all complex matrices $A, B \in M_3(\C)$ \emph{if and only if}
 \[
 p \in \{1\} \cup [2, \infty].
@@ -163,48 +163,51 @@ grows at least polynomially in $n$. Conversely, for all $n \ge 1$, all $1 \le k 
   \foreach \x/\lbl in {1/1, 2.6/2, 4.2/3, 5.8/4, 7.4/5, 9.0/6} {
     \draw (\x,0.08) -- (\x,-0.08) node[below,font=\small] {$\lbl$};
   }
-  \node[below,font=\small] at (10.0,-0.08) {$\cdots$};
+  \node[below,font=\small] at (9.65,-0.08) {$\cdots$};
+  \draw (10.3,0.08) -- (10.3,-0.08) node[below,font=\small] {$\infty$};
 
   % n = 2 (y = 0.7): holds for ALL p >= 1 on M_2(C)
   \node[left,font=\small] at (-0.1,0.7) {$n=2$};
-  \draw[line width=2.8pt,blue!75!black] (1.0,0.7) -- (10.2,0.7);
+  \draw[line width=2.8pt,blue!75!black] (1.0,0.7) -- (10.3,0.7);
   \fill[blue!75!black] (1.0,0.7) circle (2.6pt);
+  \fill[blue!75!black] (10.3,0.7) circle (2.8pt);
 
   % n = 3 (y = 1.5): holds at p=1 and p >= 2 on M_3(C); fails on (1,2)
   \node[left,font=\small] at (-0.1,1.5) {$n=3$};
   \draw[line width=2.4pt,red!75!black,densely dashed] (1.0,1.5) -- (2.6,1.5);
-  \draw[line width=2.8pt,blue!75!black] (2.6,1.5) -- (10.2,1.5);
+  \draw[line width=2.8pt,blue!75!black] (2.6,1.5) -- (10.3,1.5);
   \fill[blue!75!black] (1.0,1.5) circle (2.8pt);
   \fill[blue!75!black] (2.6,1.5) circle (2.8pt);
+  \fill[blue!75!black] (10.3,1.5) circle (2.8pt);
 
   % n = 4 (y = 2.3): holds at all integers on M_4(C), and on [3,infty) on M_4(R>=0)
   \node[left,font=\small] at (-0.1,2.3) {$n=4$};
   \draw[line width=2.4pt,red!75!black,densely dashed] (1.0,2.3) -- (4.2,2.3);
-  \draw[line width=2.8pt,teal!75!black] (4.2,2.3) -- (10.2,2.3);
-  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0} {
+  \draw[line width=2.8pt,teal!75!black] (4.2,2.3) -- (10.3,2.3);
+  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0, 10.3} {
     \fill[blue!75!black] (\x,2.3) circle (2.8pt);
   }
 
   % n = 5 (y = 3.1)
   \node[left,font=\small] at (-0.1,3.1) {$n=5$};
   \draw[line width=2.4pt,red!75!black,densely dashed] (1.0,3.1) -- (5.8,3.1);
-  \draw[line width=2.8pt,teal!75!black] (5.8,3.1) -- (10.2,3.1);
-  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0} {
+  \draw[line width=2.8pt,teal!75!black] (5.8,3.1) -- (10.3,3.1);
+  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0, 10.3} {
     \fill[blue!75!black] (\x,3.1) circle (2.8pt);
   }
 
   % n = 6 (y = 3.9)
   \node[left,font=\small] at (-0.1,3.9) {$n=6$};
   \draw[line width=2.4pt,red!75!black,densely dashed] (1.0,3.9) -- (7.4,3.9);
-  \draw[line width=2.8pt,teal!75!black] (7.4,3.9) -- (10.2,3.9);
-  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0} {
+  \draw[line width=2.8pt,teal!75!black] (7.4,3.9) -- (10.3,3.9);
+  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0, 10.3} {
     \fill[blue!75!black] (\x,3.9) circle (2.8pt);
   }
 
-  % Global all-n (y = 4.75): holds ONLY at integers p in N
+  % Global all-n (y = 4.75): holds ONLY at integers p in N union {infty}
   \node[left,font=\small] at (-0.1,4.75) {All $n$};
-  \draw[line width=2.4pt,red!75!black,densely dashed] (1.0,4.75) -- (10.2,4.75);
-  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0} {
+  \draw[line width=2.4pt,red!75!black,densely dashed] (1.0,4.75) -- (10.3,4.75);
+  \foreach \x in {1.0, 2.6, 4.2, 5.8, 7.4, 9.0, 10.3} {
     \fill[blue!75!black] (\x,4.75) circle (3.0pt);
   }
 
@@ -229,9 +232,9 @@ grows at least polynomially in $n$. Conversely, for all $n \ge 1$, all $1 \le k 
 
 Observe that taking $A = B = X^{\circ 1/2}$ (any entrywise square root of $X \in M_n(\C)$) gives $C = A \circ B = X$ and $U = V = \absmat{X}$, so $M_1 = X X^*$ and $M_2 = \absmat{X}\,\absmat{X}^T$. Thus Zhan's inequality~\eqref{eq:zhan} for $A = B$ specializes directly to the entrywise modulus Schatten inequality
 \begin{equation}\label{eq:modulus}
-\|X\|_{2p} \le \|\absmat{X}\|_{2p},
+\|X\|_{2p} \le \|\absmat{X}\|_{2p}.
 \end{equation}
-which holds across all dimensions for every $p \in \N \cup \{\infty\}$ (by Lemma~\ref{lem:modulus-dom}) and fails for non-even exponents (see Theorem~\ref{thm:fixed-dim}(c) for the exact $M_3(\C)$ classification across all $q = 2p \in [1, \infty]$). One might therefore suspect that phase cancellation between $M_1$ and $\widetilde{M}_1$ is the sole obstruction to~\eqref{eq:zhan}. Theorems~\ref{thm:global-schatten} through~\ref{thm:kyfan} show that this is not the case: when $A, B \in M_n(\R_{\ge 0})$, the modulus step $M_1 = \widetilde{M}_1$ is an identity, yet~\eqref{eq:zhan} still fails for every non-integer $p \in (1, \infty) \setminus \N$ and every intermediate Ky Fan norm $2 \le k \le n - 1$, with polynomial blowup in $n$. Thus Zhan's conjecture encounters \emph{two independent obstructions}: phase interference ($M_1$ versus $\widetilde{M}_1$) and non-positivity of fractional conventional powers of doubly nonnegative matrices ($\widetilde{M}_1$ versus $M_2$).
+By Simon's pointwise domination theorem for Schatten classes~\cite{Simon1981,Simon2005}, the domination inequality~\eqref{eq:modulus} holds across all dimensions $n \ge 1$ \emph{if and only if} $2p \in 2\N \cup \{\infty\}$, i.e., $p \in \N \cup \{\infty\}$ (see also Theorem~\ref{thm:fixed-dim}(c) for the exact fixed-dimension $M_3(\C)$ classification across all $q = 2p \in [1, \infty]$). One might therefore suspect that phase cancellation between $M_1$ and $\widetilde{M}_1$ is the sole obstruction to~\eqref{eq:zhan}. Theorems~\ref{thm:global-schatten} through~\ref{thm:kyfan} show that this is not the case: when $A, B \in M_n(\R_{\ge 0})$, the modulus step $M_1 = \widetilde{M}_1$ is an identity, yet~\eqref{eq:zhan} still fails for every non-integer $p \in (1, \infty) \setminus \N$ and every intermediate Ky Fan norm $2 \le k \le n - 1$, with polynomial blowup in $n$. Thus Zhan's conjecture encounters \emph{two independent obstructions}: phase interference ($M_1$ versus $\widetilde{M}_1$) and non-positivity of fractional conventional powers of doubly nonnegative matrices ($\widetilde{M}_1$ versus $M_2$).
 
 \section{Universal Positive Theory and Equality Hierarchy (\texorpdfstring{$p \in \N \cup \{\infty\}$}{p in N union infty})}\label{sec:positive}
 
@@ -297,7 +300,7 @@ For the equality characterization when $p > 1$: if $\widetilde{M}_1 = 0$, then $
 \[
 \|\widetilde{M}_1\|_p = \phi\!\left(\frac{\widetilde{M}_1 + M_2}{2}\right) \le \left\|\frac{\widetilde{M}_1 + M_2}{2}\right\|_p \le \frac{\|\widetilde{M}_1\|_p + \|M_2\|_p}{2} = \|\widetilde{M}_1\|_p.
 \]
-Since the Schatten space $S_p$ is strictly convex for every $p \in (1, \infty)$ (by McCarthy's Clarkson inequalities~\cite{McCarthy1967}), equality in the midpoint norm forces $M_2 = \widetilde{M}_1$. In particular $M_2$ is symmetric, so $M_2 + M_2^T = 2\widetilde{M}_1$, and Lemma~\ref{lem:amgm} yields $\rank[(\absmat{A})_{\cdot k}, (\absmat{B})_{\cdot k}] \le 1$ for all $k$. Conversely, if $|a_{ik}||b_{jk}| = |a_{jk}||b_{ik}|$ for all $i, j, k$, then for each $k$ we have $|a_{ik}|^2 |b_{jk}|^2 = |a_{ik}||b_{ik}||a_{jk}||b_{jk}|$ whenever either side is nonzero (indeed, if $a_{ik} b_{jk} = 0$ then $a_{jk} b_{ik} = 0$, so both sides vanish; otherwise $|a_{ik}||b_{jk}| = |a_{jk}||b_{ik}| > 0$, so multiplying by $|a_{ik}||b_{jk}|$ gives the identity). Summing over $k$ yields $M_2 = \widetilde{M}_1$ identically.
+Since the Schatten space $S_p$ is strictly convex for every $p \in (1, \infty)$ (by McCarthy's Clarkson inequalities~\cite{McCarthy1967}), equality in the midpoint norm forces $M_2 = \widetilde{M}_1$. In particular $M_2$ is symmetric, so $M_2 + M_2^T = 2\widetilde{M}_1$, and Lemma~\ref{lem:amgm} yields $\rank[(\absmat{A})_{\cdot k}, (\absmat{B})_{\cdot k}] \le 1$ for all $k$. Conversely, if $|a_{ik}||b_{jk}| = |a_{jk}||b_{ik}|$ for all $i, j, k$, then setting $x := |a_{ik}||b_{jk}|$ and $y := |a_{jk}||b_{ik}|$ gives $x = y$ and hence $x^2 = xy$, i.e., $|a_{ik}|^2 |b_{jk}|^2 = |a_{ik}||b_{ik}||a_{jk}||b_{jk}|$ unconditionally. Summing over $k$ yields $M_2 = \widetilde{M}_1$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:global-schatten}(a) (Positive Side) and Theorem~\ref{thm:global-schatten}(b)]
@@ -310,7 +313,7 @@ Letting $m \to \infty$ gives $\|M_1(A, B)\|_\infty \le \|M_2(A, B)\|_\infty$.
 For any integer $m \ge 2$, equality $\|M_1\|_m = \|M_2\|_m$ holds if and only if equality holds in both $\|M_1\|_m = \|\widetilde{M}_1\|_m$ and $\|\widetilde{M}_1\|_m = \|M_2\|_m$, which by Lemmas~\ref{lem:modulus-dom} and~\ref{lem:power-engine} is equivalent to conditions~(i) and~(ii). We now establish the exact hierarchy~\eqref{eq:eq-chain}:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
 \item \emph{Monotonicity $E_{m+1}(n) \subseteq E_m(n)$ for all $m \ge 2$:} Let $(A, B) \in E_{m+1}(n)$, and let $W = (i_1, j_1, \dots, i_m, j_m, i_1)$ be any closed walk of length $2m$ in the bipartite support graph $G(C)$. Appending one back-and-forth step $(i_1, j_1, i_1)$ produces a closed walk $W'$ of length $2(m + 1)$ in $G(C)$ whose alternating phase product equals that of $W$ multiplied by $c_{i_1 j_1}\overline{c_{i_1 j_1}} = |c_{i_1 j_1}|^2 > 0$. Thus $2(m+1)$-walk coherence implies $2m$-walk coherence, so $(A, B) \in E_m(n)$.
-\item \emph{Strict inclusion $E_{m+1}(n) \subsetneq E_m(n)$ for $2 \le m \le n - 1$:} Let $A_{m+1} \in \{0, \pm 1\}^{(m+1) \times (m+1)}$ have $(A_{m+1})_{i,i} = 1$ ($1 \le i \le m+1$), $(A_{m+1})_{i, i+1} = 1$ ($1 \le i \le m$), $(A_{m+1})_{m+1, 1} = -1$, and all other entries $0$; pad $A_{m+1}$ with zeros to size $n \times n$ and set $B_{m+1} := \absmat{(A_{m+1})}$. Then $C = A_{m+1} \circ B_{m+1} = A_{m+1}$ and $M_2 = \widetilde{M}_1$, so condition~(i) holds. The bipartite support graph $G(C)$ is a single simple cycle of length $2(m + 1)$ (girth $2(m + 1) > 2m$). Consequently, every closed walk of length $2m$ in $G(C)$ must traverse each edge equally often in both directions, giving a strictly positive phase product; hence $(A_{m+1}, B_{m+1}) \in E_m(n)$. By contrast, traversing the $2(m+1)$-cycle once yields phase product $-1 < 0$, so $(A_{m+1}, B_{m+1}) \notin E_{m+1}(n)$. (At $m = 2, n = 3$, this reduces up to permutation to $(X_{\mathrm{sign}}, \absmat{(X_{\mathrm{sign}})})$ in~\eqref{eq:Xsign}, where $\Tr(M_1^2) = 18 = \Tr(M_2^2)$ while $\Tr(M_1^3) = 54 < 66 = \Tr(M_2^3)$.)
+\item \emph{Strict inclusion $E_{m+1}(n) \subsetneq E_m(n)$ for $2 \le m \le n - 1$:} Let $A_{m+1} \in \{0, \pm 1\}^{(m+1) \times (m+1)}$ have $(A_{m+1})_{i,i} = 1$ ($1 \le i \le m+1$), $(A_{m+1})_{i, i+1} = 1$ ($1 \le i \le m$), $(A_{m+1})_{m+1, 1} = -1$, and all other entries $0$; pad $A_{m+1}$ with zeros to size $n \times n$ and set $B_{m+1} := \absmat{(A_{m+1})}$. Then $C = A_{m+1} \circ B_{m+1} = A_{m+1}$ and $M_2 = \widetilde{M}_1$, so condition~(i) holds. The bipartite support graph $G(C)$ is a single simple cycle of length $2(m + 1)$ (girth $2(m + 1) > 2m$). Because every closed walk of length $2m < 2(m+1)$ in a simple $2(m+1)$-cycle has zero net winding around the cycle, it must traverse each edge equally often in the row-to-column direction (contributing $c_{ij}$) and in the column-to-row direction (contributing $\overline{c_{ij}}$). Its alternating phase product is therefore a product of $|c_{ij}|^2 > 0$ factors, giving $(A_{m+1}, B_{m+1}) \in E_m(n)$. By contrast, traversing the $2(m+1)$-cycle once yields phase product $-1 < 0$, so $(A_{m+1}, B_{m+1}) \notin E_{m+1}(n)$. (At $m = 2, n = 3$, this reduces up to permutation to $(X_{\mathrm{sign}}, \absmat{(X_{\mathrm{sign}})})$ in~\eqref{eq:Xsign}, where $\Tr(M_1^2) = 18 = \Tr(M_2^2)$ while $\Tr(M_1^3) = 54 < 66 = \Tr(M_2^3)$.)
 \item \emph{Stabilization $E_m(n) = E_n(n)$ for all $m \ge n$:} Every simple cycle in a bipartite graph on $n + n$ vertices has length $2L \le 2n$. If $(A, B) \in E_n(n)$, then padding any simple cycle of length $2L$ with $n - L$ backtracks produces a closed walk of length $2n$ with the same argument, proving that every simple cycle in $G(C)$ has alternating phase product $+1$. Picking a spanning forest of $G(C)$ and propagating edge phases from a root in each connected component yields diagonal unitary matrices $D_1, D_2$ such that $C = D_1 \absmat{C} D_2$. Then $M_1 = D_1 \widetilde{M}_1 D_1^* = D_1 M_2 D_1^*$ is unitarily similar to $M_2$, so $\|M_1\| = \|M_2\|$ for every unitarily invariant norm, and in particular $(A, B) \in E_m(n)$ for every $m \ge n$. \qedhere
 \end{itemize}
 \end{proof}
@@ -353,7 +356,7 @@ It satisfies the following properties:
 \]
 with orthonormal eigenvectors $v_k(j) = \sqrt{\frac{2}{d+1}}\sin\!\left(\frac{(2j-1)k\pi}{2(d+1)}\right)$ for $k = 1, \dots, d$ and $v_{d+1}(j) = \frac{(-1)^{j-1}}{\sqrt{d+1}}$.
 \item $(M_1^j)_{1, d+1} = 0$ for every integer $0 \le j \le d - 1$, and $(M_1^d)_{1, d+1} = 1$.
-\item For every $s > 0$, $\det(M_1 + s I) = \sum_{r=1}^{d+1} \binom{d+r}{2r-1} s^r > 0$, and the $(1, d+1)$ entry of the resolvent is
+\item As a polynomial in $s$, $\det(M_1 + s I) = \sum_{r=1}^{d+1} \binom{d+r}{2r-1} s^r$ (strictly positive for every $s > 0$), and for every $s > 0$ the $(1, d+1)$ entry of the resolvent is
 \begin{equation}\label{eq:resolvent-corner}
 \bigl((M_1 + s I)^{-1}\bigr)_{1, d+1} = \frac{(-1)^d}{\det(M_1 + s I)}.
 \end{equation}
@@ -368,7 +371,7 @@ For~(ii), because $M_1$ is tridiagonal ($|i - j| > 1 \Rightarrow (M_1)_{ij} = 0$
 
 For~(iii), by Cramer's rule $((M_1 + s I)^{-1})_{1, d+1} = \mathrm{cof}_{d+1, 1}(M_1 + s I) / \det(M_1 + s I)$, which equals $\mathrm{cof}_{1, d+1}(M_1 + s I) / \det(M_1 + s I)$ because $M_1 + s I$ is symmetric. Deleting row~$1$ and column~$d+1$ from $M_1 + s I$ produces a $d \times d$ submatrix whose row~$r$ ($1 \le r \le d$) is row $r + 1$ of $M_1 + s I$ restricted to columns $1, \dots, d$. Because $M_1$ is tridiagonal, every entry with column index $c < r$ vanishes identically, while the $(r, r)$ diagonal entry is $(M_1)_{r+1, r} = 1$. Thus the submatrix is upper unitriangular, so its determinant is $+1$ and $\mathrm{cof}_{1, d+1}(M_1 + s I) = (-1)^{1 + (d+1)} \cdot 1 = (-1)^d$, proving~\eqref{eq:resolvent-corner}.
 
-Finally, $\det(M_1 + s I) = s \prod_{k=1}^d (s + \lambda_k) > 0$ for all $s > 0$. Writing $s = 4\sinh^2(\theta/2)$ (so $s + 2 = 2\cosh\theta$), the Chebyshev identity $U_d(\cosh\theta) = \frac{\sinh((d+1)\theta)}{\sinh\theta} = \prod_{k=1}^d (2\cosh\theta - 2\cos(\frac{k\pi}{d+1}))$ and the symmetry $\cos(\frac{(d+1-k)\pi}{d+1}) = -\cos(\frac{k\pi}{d+1})$ yield $\det(M_1 + s I) = s\, U_d(1 + s/2)$. To verify $U_d(1 + s/2) = \sum_{j=0}^d \binom{d+1+j}{2j+1} s^j$, proceed by induction on $d$ using $U_0(z) = 1$, $U_1(z) = 2z = 2 + s$, and the recurrence $U_{d+1}(1 + s/2) = (2 + s) U_d(1 + s/2) - U_{d-1}(1 + s/2)$: the coefficient of $s^j$ is
+Finally, $\det(M_1 + s I) = s \prod_{k=1}^d (s + \lambda_k)$ is strictly positive for $s > 0$. Recall that the Chebyshev polynomial of the second kind $U_d(z)$ has leading coefficient $2^d$ and roots $z = \cos(\frac{k\pi}{d+1})$ ($k = 1, \dots, d$). By the symmetry $\cos(\frac{(d+1-k)\pi}{d+1}) = -\cos(\frac{k\pi}{d+1})$, the monic degree-$(d+1)$ polynomials $\det(M_1 + s I) = s \prod_{k=1}^d (s + 2 + 2\cos(\frac{k\pi}{d+1}))$ and $s\, U_d(1 + s/2)$ share the exact same $d + 1$ roots, so $\det(M_1 + s I) = s\, U_d(1 + s/2)$ identically. To verify $U_d(1 + s/2) = \sum_{j=0}^d \binom{d+1+j}{2j+1} s^j$, proceed by induction on $d$ using $U_0(z) = 1$, $U_1(z) = 2z = 2 + s$, and the recurrence $U_{d+1}(1 + s/2) = (2 + s) U_d(1 + s/2) - U_{d-1}(1 + s/2)$: the coefficient of $s^j$ is
 \[
 2\binom{d+1+j}{2j+1} + \binom{d+j}{2j-1} - \binom{d+j}{2j+1} = \binom{d+2+j}{2j+1},
 \]
@@ -468,7 +471,7 @@ For every $3 \times 3$ doubly nonnegative matrix $M \in \DN_3$ and every real $\
 \end{lemma}
 
 \begin{proof}
-If $M = 0$, the claim is trivial; assume $M \ne 0$. Since $M^\alpha \succeq 0$, all diagonal entries of $M^\alpha$ are nonnegative. By symmetry and permutation of indices, it suffices to prove $(M^\alpha)_{13} \ge 0$. Let $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge 0$ be the eigenvalues of $M$, with $\lambda_1 > 0$, and set $f(x) := x^\alpha$ on $[0, \infty)$. Since $\alpha \ge 1$, $f$ is nondecreasing and convex on $[0, \infty)$ ($f' \ge 0$ and $f'' \ge 0$ on $(0, \infty)$, with finite one-sided derivatives at $0$ when $\alpha > 1$ or $\alpha = 1$).
+If $M = 0$, the claim is trivial; assume $M \ne 0$. Since $M^\alpha \succeq 0$, all diagonal entries of $M^\alpha$ are nonnegative. By symmetry and permutation of indices, it suffices to prove $(M^\alpha)_{13} \ge 0$. Let $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge 0$ be the eigenvalues of $M$, with $\lambda_1 > 0$, and set $f(x) := x^\alpha$ on $[0, \infty)$. Since $\alpha \ge 1$, $f$ is nondecreasing and convex on $[0, \infty)$ ($f' \ge 0$ and $f'' \ge 0$ on $(0, \infty)$, with a finite right derivative at $0$ since $\alpha \ge 1$).
 
 By Newton's divided-difference interpolation at the nodes $(\lambda_3, \lambda_2, \lambda_1)$ (using confluent divided differences when eigenvalues coincide, which remain nonnegative limits of ordinary divided differences because $\lambda_1 > 0$ avoids a triple node at $0$), the quadratic polynomial
 \[
@@ -487,7 +490,7 @@ By the trace identity $M_{11} + M_{22} + M_{33} = \lambda_1 + \lambda_2 + \lambd
 is nonnegative, proving $(M^\alpha)_{13} \ge 0$.
 \end{proof}
 
-Next we recall Laguerre's generalization of Descartes' rule of signs for finite exponential sums.
+Next we recall Laguerre's generalization of Descartes' rule of signs for finite exponential sums (see P\'olya and Szeg\H{o}~\cite[Part~V, Problem~77]{PolyaSzego1976}).
 
 \begin{lemma}[Laguerre-Descartes Sign-Variation Bound]\label{lem:laguerre}
 Let $c_1, \dots, c_m \in \R \setminus \{0\}$ and $x_1 > x_2 > \dots > x_m$ be real numbers, and let $S$ be the number of sign changes in the sequence $(c_1, c_2, \dots, c_m)$. Then the exponential sum $g(p) = \sum_{j=1}^m c_j e^{p x_j}$ has at most $S$ real zeros, counting multiplicity.
@@ -525,7 +528,7 @@ Because $b_1 > a_1$ and $b_1 + b_2 < a_1 + a_2$, we must have $b_2 < a_2$. Moreo
 \begin{equation}\label{eq:interlace}
 b_1 > a_1 \ge a_2 > b_2 \ge b_3 > a_3 \ge 0.
 \end{equation}
-Define $h(p) := \sum_{i=1}^3 (b_i^p - a_i^p)$ for $p > 0$. Notice that $b_1 > a_1 > 0$ implies $\lim_{p \to +\infty} b_1^{-p} h(p) = 1 > 0$, so $h(p) > 0$ for all sufficiently large $p$.
+Define $h(p) := \sum_{i=1}^3 (b_i^p - a_i^p)$ for $p > 0$. Note that $a_1 > 0$ (for if $a_1 = 0$, the equal-sum hypothesis would force $b_1 = 0$, contradicting $b_1 > a_1$), and since $b_1$ is the unique largest node, $\lim_{p \to +\infty} b_1^{-p} h(p) = 1 > 0$, so $h(p) > 0$ for all sufficiently large $p$.
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
 \item \emph{Subcase 2a: $a_3 = 0$.} For $p > 0$, $h(p)$ coincides with the exponential sum $E(p) := b_1^p - a_1^p - a_2^p + b_2^p + b_3^p$, which is defined on all of $\R$ with exponents $\ln b_1 > \ln a_1 \ge \ln a_2 > \ln b_2 \ge \ln b_3$ and sign pattern $(+, -, -, +, +)$ (merging any equal nodes preserves the sign): $S = 2$ sign changes. By Lemma~\ref{lem:laguerre}, $E$ has at most $2$ real zeros on $\R$ counting multiplicity. Since $E(1) = h(1) = 0$ is already a zero, $E$ (and hence $h$) has at most $1$ zero in $(1, \infty)$ counting multiplicity.
 \item \emph{Subcase 2b: $a_3 > 0$.} Then $h(p)$ is itself an exponential sum defined on all of $\R$ with sign pattern $(+, -, -, +, +, -)$ (even after merging equal nodes $a_1 = a_2$ or $b_2 = b_3$): $S = 3$ sign changes. By Lemma~\ref{lem:laguerre}, $h$ has at most $3$ real zeros on $\R$ counting multiplicity. Since $h(0) = 3 - 3 = 0$ and $h(1) = \sum b_i - \sum a_i = 0$ are already two distinct zeros, $h$ again has at most $1$ zero in $(1, \infty)$ counting multiplicity.
@@ -561,7 +564,7 @@ a = (458, 336, 109, 97), \qquad b = (470, 255, 252, 23).
 \]
 They satisfy exact sum equality $\sum_{i=1}^4 a_i = \sum_{i=1}^4 b_i = 1000$, and strict integer moment domination $\sum_{i=1}^4 a_i^m < \sum_{i=1}^4 b_i^m$ for \emph{every} integer $m \ge 2$:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-\item Direct exact integer evaluation verifies $\sum a_i^m < \sum b_i^m$ for every $2 \le m \le 54$ (for instance, at $m = 2, 3, 4$ the exact margins $\sum b_i^m - \sum a_i^m$ are $6008$, $206880$, and $81968528$).
+\item Direct exact integer evaluation verifies $\sum a_i^m < \sum b_i^m$ for every $2 \le m \le 53$ (for instance, at $m = 2, 3, 4$ the exact margins $\sum b_i^m - \sum a_i^m$ are $6008$, $206880$, and $81968528$).
 \item For every integer $m \ge 54$, the base inequality $4 \cdot 458^{54} < 470^{54}$ propagates by induction since $458 < 470$, yielding $\sum_{i=1}^4 a_i^m \le 4 \cdot 458^m < 470^m < \sum_{i=1}^4 b_i^m$.
 \end{itemize}
 Yet at $p = 7/2$, we have $\|a\|_{7/2} / \|b\|_{7/2} \approx 1.00042806 > 1$, certified in exact rational arithmetic (Section~\ref{sec:verify}, Certificate~\texttt{C7}) and formally verified in Lean~4.36.0 (\texttt{four\_\allowbreak vector\_\allowbreak all\_\allowbreak m\_\allowbreak domination} and \texttt{four\_\allowbreak vector\_\allowbreak p35\_\allowbreak strict\_\allowbreak gap}). Nevertheless, extensive multi-start BFGS and phase-perturbation searches on complex $4 \times 4$ matrices $A, B \in M_4(\C)$ at $p \in (3, 4)$ produced no violation exceeding $1.0000000000$. This motivates the following open question.
@@ -630,7 +633,7 @@ Conversely, fix any $n \ge 3$ and any $2 \le k \le n - 1$. Form the $n \times n$
 \[
 R := 2 I_{k-2} \oplus R_\star \oplus 0_{n-k-1}, \qquad S := 2 I_{k-2} \oplus S_\star \oplus 0_{n-k-1},
 \]
-where $(R_\star, S_\star)$ is the $\{0, 1\}$ pair~\eqref{eq:RstarSstar}. Writing $M_{1,\star} := M_1(R_\star, S_\star)$ and $M_{2,\star} := M_2(R_\star, S_\star)$, we obtain $M_1(R, S) = 16 I_{k-2} \oplus M_{1,\star} \oplus 0_{n-k-1}$ and $M_2(R, S) = 16 I_{k-2} \oplus M_{2,\star} \oplus 0_{n-k-1}$. Because $16 > 4 > \sqrt{11} > \sigma_1(M_{2,\star})$ and $16 > 3$, the $k$ largest singular values of $M_1(R, S)$ are $(16, \dots, 16, 3, 1)$, while those of $M_2(R, S)$ are $(16, \dots, 16, \sigma_1(M_{2,\star}), \sigma_2(M_{2,\star}))$. By Proposition~\ref{prop:minimal-3x3}(b),
+where $(R_\star, S_\star)$ is the $\{0, 1\}$ pair~\eqref{eq:RstarSstar}. Writing $M_{1,\star} := M_1(R_\star, S_\star)$ and $M_{2,\star} := M_2(R_\star, S_\star)$, we obtain $M_1(R, S) = 16 I_{k-2} \oplus M_{1,\star} \oplus 0_{n-k-1}$ and $M_2(R, S) = 16 I_{k-2} \oplus M_{2,\star} \oplus 0_{n-k-1}$. Since $\sigma_1(M_{2,\star})^2 < \Tr(G_2) = 11 < 16^2$ and $3 < 16$, every singular value of the $3 \times 3$ block is strictly less than $16$. Thus the $k$ largest singular values of $M_1(R, S)$ are $(16, \dots, 16, 3, 1)$, while those of $M_2(R, S)$ are $(16, \dots, 16, \sigma_1(M_{2,\star}), \sigma_2(M_{2,\star}))$. By Proposition~\ref{prop:minimal-3x3}(b),
 \[
 \|M_1(R, S)\|_{(k)} = 16(k - 2) + 4 > 16(k - 2) + \sigma_1(M_{2,\star}) + \sigma_2(M_{2,\star}) = \|M_2(R, S)\|_{(k)}.
 \]
@@ -650,8 +653,9 @@ Dividing these two expressions gives
 \]
 For entrywise nonnegative matrices, Theorem~\ref{thm:stieltjes} at $d = 2$ and $p = 3/2$ produces $t > 0$ (for example $t = 3/5$, certified in Table~\ref{tab:c4}) such that $(R_2, S_2) := (R_2(t), S_2(t)) \in M_3(\R_{\ge 0})$ satisfies $\rho := \|M_1(R_2, S_2)\|_{3/2} / \|M_2(R_2, S_2)\|_{3/2} > 1$. By Ky Fan's dominance theorem~\cite{Fan1951}, for any matrices $X, Y \in M_N(\C)$ with $Y \ne 0$, setting $\kappa(X, Y) := \max_{1 \le k \le N} \|X\|_{(k)} / \|Y\|_{(k)}$ implies $\|X\|_{(k)} \le \kappa(X, Y) \|Y\|_{(k)}$ for every $k$, and hence $\|X\|_p \le \kappa(X, Y) \|Y\|_p$ for every Schatten $p$-norm. Applying this to $(R_2^{\otimes r}, S_2^{\otimes r})$ at $p = 3/2$ yields
 \[
-\max_{1 \le k \le 3^r} \frac{\|M_1(R_2^{\otimes r}, S_2^{\otimes r})\|_{(k)}}{\|M_2(R_2^{\otimes r}, S_2^{\otimes r})\|_{(k)}} \ge \frac{\|M_1(R_2^{\otimes r}, S_2^{\otimes r})\|_{3/2}}{\|M_2(R_2^{\otimes r}, S_2^{\otimes r})\|_{3/2}} = \rho^r = (3^r)^{\log_3 \rho} \to +\infty.
+\max_{1 \le k \le 3^r} \frac{\|M_1(R_2^{\otimes r}, S_2^{\otimes r})\|_{(k)}}{\|M_2(R_2^{\otimes r}, S_2^{\otimes r})\|_{(k)}} \ge \frac{\|M_1(R_2^{\otimes r}, S_2^{\otimes r})\|_{3/2}}{\|M_2(R_2^{\otimes r}, S_2^{\otimes r})\|_{3/2}} = \rho^r.
 \]
+For any dimension $n \ge 3$, setting $r = \lfloor \log_3 n \rfloor \ge 1$ and padding $(R_2^{\otimes r}, S_2^{\otimes r})$ with zeros to size $n \times n$ preserves all nonzero singular values (and hence all Ky Fan norms), yielding $\max_{1 \le k \le n} \sup_{A, B \in M_n(\R_{\ge 0})} \|M_1\|_{(k)} / \|M_2\|_{(k)} \ge \rho^r \ge \rho^{-1} n^{\log_3 \rho} \to +\infty$.
 
 Finally, for the universal upper bound in~(c), let $A, B \in M_n(\C)$ with $M_2 \ne 0$ and let $1 \le k \le n$. On the one hand, Theorem~\ref{thm:global-schatten}(a) at $p = \infty$ gives
 \[
@@ -664,12 +668,36 @@ On the other hand, since the average of the $k$ largest singular values of $M_2$
 Combining the two inequalities yields $\|M_1\|_{(k)} / \|M_2\|_{(k)} \le \min(k, n/k) \le \sqrt{n}$.
 \end{proof}
 
-\begin{remark}[Large-Deviation Exponent for $X_{\mathrm{sign}}^{\otimes r}$]\label{rem:ld}
-The H\"older exponent $\frac{1}{3}\log_3(27/25) \approx 0.023351$ in Theorem~\ref{thm:kyfan}(c) can be sharpened directly for the exact spectrum of $M_2^{\otimes r}$. Since $M_2$ has eigenvalues $(4, 1, 1)$, the eigenvalues of $M_2^{\otimes r}$ are $4^{r - j}$ with multiplicity $\binom{r}{j} 2^j$ ($0 \le j \le r$). Let $\alpha_\star \approx 0.227092195$ denote the unique root in $(0, 1/3)$ of $H_2(\alpha) + \alpha = 1$, where $H_2(\alpha)$ denotes the binary entropy $-\alpha\log_2\alpha - (1-\alpha)\log_2(1-\alpha)$. By Stirling's formula, the top $k = 2^r$ eigenvalues of $M_2^{\otimes r}$ saturate at $j = \alpha_\star r + O(\log r)$. Since $4^{r-j}\binom{r}{j} 2^j = 4^r \binom{r}{j} 2^{-j}$ increases strictly up to $j = r/3 > \alpha_\star r$, the sum is dominated by its cutoff boundary, so $\|M_2^{\otimes r}\|_{(2^r)}$ grows as $2^{(3 - 2\alpha_\star + o(1)) r}$ and therefore
-\[
+\begin{proposition}[Exact Asymptotic Exponent for $X_{\mathrm{sign}}^{\otimes r}$]\label{prop:ld}
+Let $\alpha_\star \approx 0.227092195$ denote the unique root in $(0, 1/3)$ of $f(\alpha) := H_2(\alpha) + \alpha = 1$, where $H_2(\alpha) = -\alpha\log_2\alpha - (1-\alpha)\log_2(1-\alpha)$ is the binary entropy. For the Kronecker powers $(X_{\mathrm{sign}}^{\otimes r}, \absmat{(X_{\mathrm{sign}})}^{\otimes r})$ in dimension $n = 3^r$ at $k = 2^r$,
+\begin{equation}\label{eq:ld-limit}
 \lim_{r \to \infty} \frac{1}{r}\log_3 \frac{\|M_1^{\otimes r}\|_{(2^r)}}{\|M_2^{\otimes r}\|_{(2^r)}} = \log_3 6 - \frac{3 - 2\alpha_\star}{\log_2 3} \approx 0.02469894.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $M_2$ has eigenvalues $(4, 1, 1)$, the eigenvalues of $M_2^{\otimes r}$ are $4^{r - j}$ with multiplicity $m_j := \binom{r}{j} 2^j$ ($0 \le j \le r$). Let $j_r \in \{0, \dots, r\}$ be the unique cutoff index satisfying $\sum_{j=0}^{j_r - 1} m_j < 2^r \le \sum_{j=0}^{j_r} m_j$. On $[0, 1/3]$, $f'(\alpha) = \log_2((1-\alpha)/\alpha) + 1 > 0$ with $f(0) = 0 < 1 < f(1/3) = \log_2 3 - \frac{1}{3} \approx 1.2516$, so $\alpha_\star \in (0, 1/3)$ is unique and $f'(\alpha_\star) > 0$.
+
+Recall the elementary binomial entropy bounds $\frac{1}{r+1} 2^{r H_2(j/r)} \le \binom{r}{j} \le 2^{r H_2(j/r)}$ for all $0 \le j \le r$, whence $\frac{1}{r+1} 2^{r f(j/r)} \le m_j \le 2^{r f(j/r)}$. Fix any $\varepsilon \in (0, \min(\alpha_\star, 1/3 - \alpha_\star))$. For all sufficiently large $r$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item At $j_+ := \lceil (\alpha_\star + \varepsilon) r \rceil$, $m_{j_+} \ge \frac{1}{r+1} 2^{r f(\alpha_\star + \varepsilon)} > 2^r$ (since $f(\alpha_\star + \varepsilon) > 1$), forcing $j_r \le j_+$.
+\item Since $f$ is increasing on $[0, 1/3]$, at $j_- := \lfloor (\alpha_\star - \varepsilon) r \rfloor$ we have $\sum_{j=0}^{j_-} m_j \le (r+1) 2^{r f(\alpha_\star - \varepsilon)} < 2^r$ (since $f(\alpha_\star - \varepsilon) < 1$), forcing $j_r > j_-$.
+\end{itemize}
+Because $\varepsilon > 0$ is arbitrary, $\lim_{r \to \infty} j_r / r = \alpha_\star < 1/3$.
+
+Now set $w_j := m_j 4^{r - j} = 4^r \binom{r}{j} 2^{-j}$. For all large $r$, $j_r < r/3$, so for every $0 \le j < j_r$ we have $w_{j+1}/w_j = (r - j)/(2(j + 1)) > 1$, i.e., $w_0 < w_1 < \dots < w_{j_r}$. Therefore:
+\begin{align*}
+\|M_2^{\otimes r}\|_{(2^r)} &\ge 2^r \cdot 4^{r - j_r} = 2^{(3 - 2 j_r/r) r}, \\
+\|M_2^{\otimes r}\|_{(2^r)} &\le \sum_{j=0}^{j_r} w_j \le (j_r + 1) w_{j_r}
+\le (r + 1)\, 4^r \cdot 2^{r(H_2(j_r/r) - j_r/r)} \\
+&= (r + 1)\, 2^{(2 + f(j_r/r) - 2 j_r/r) r}.
+\end{align*}
+Taking $\frac{1}{r}\log_2$ and letting $r \to \infty$ (using $j_r/r \to \alpha_\star$ and $f(\alpha_\star) = 1$) yields
+\[
+\lim_{r \to \infty} \frac{1}{r}\log_2 \|M_2^{\otimes r}\|_{(2^r)} = 3 - 2\alpha_\star.
 \]
-\end{remark}
+Since $\|M_1^{\otimes r}\|_{(2^r)} = 6^r$, dividing by $\log_2 3$ gives~\eqref{eq:ld-limit}.
+\end{proof}
 
 \begin{question}\label{q:kyfan-exp}
 What is the exact optimal growth exponent
@@ -778,11 +806,11 @@ $5$ & $6$ & $9/2$ & $1/5$ & $> 538.6954630568$ & $> 7.865151 \times 10^{-5}$ \\
 
 \subsection{Layers 2 and 3: 60-Digit \texttt{mpmath} and Adversarial \texttt{pytest}}
 
-The independent high-precision script \texttt{verify/hp\_check.py} operates at $60$ decimal digits in \texttt{mpmath}, verifying that the Stieltjes resolvent integral~\eqref{eq:stieltjes-corner} matches the explicit sine-eigenvector spectral sum to relative error $< 10^{-35}$ across all $d \in \{2, 3, 4, 5, 6\}$ and fractional shifts $p - (d-1) \in \{0.2, 0.5, 0.8\}$, checking the first-order singular-value derivative at $u = 10^{-14}$, confirming direct-sum Ky Fan refutations for $3 \le n \le 6$ and $2 \le k \le n - 1$, verifying Theorem~\ref{thm:fixed-dim}(c) on complex $3 \times 3$ matrices, and computing the $4$-vector ratio in Remark~\ref{rem:n4} and the large-deviation exponent in Remark~\ref{rem:ld} to $60$ digits. The test suite \texttt{tests/test\_zhan.py} executes under \texttt{pytest -W error} ($15/15$ passing), including adversarial negative controls (injecting float literals/calls/imports into the AST guard, testing integer boundary endpoints $d - 1$ and $d$ of every path-bidiagonal counterexample, testing the signed-cycle hierarchy and $M_3(\C)$ modulus classification, and rejecting invalid bisection brackets).
+The independent high-precision script \texttt{verify/hp\_check.py} operates at $60$ decimal digits in \texttt{mpmath}, verifying that the Stieltjes resolvent integral~\eqref{eq:stieltjes-corner} matches the explicit sine-eigenvector spectral sum to relative error $< 10^{-35}$ across all $d \in \{2, 3, 4, 5, 6\}$ and fractional shifts $p - (d-1) \in \{0.2, 0.5, 0.8\}$, checking the first-order singular-value derivative at $u = 10^{-14}$, confirming direct-sum Ky Fan refutations for $3 \le n \le 6$ and $2 \le k \le n - 1$, verifying Theorem~\ref{thm:fixed-dim}(c) on complex $3 \times 3$ matrices, and computing the $4$-vector ratio in Remark~\ref{rem:n4} and the large-deviation exponent in Proposition~\ref{prop:ld} to $60$ digits. The test suite \texttt{tests/test\_zhan.py} executes under \texttt{pytest -W error} ($15/15$ passing), including adversarial negative controls (injecting float literals/calls/imports into the AST guard, testing integer boundary endpoints $d - 1$ and $d$ of every path-bidiagonal counterexample, testing the signed-cycle hierarchy and $M_3(\C)$ modulus classification, and rejecting invalid bisection brackets).
 
 \subsection{Layer 4: Pure \texttt{Init}-Only Lean 4.36.0 Formalization and Scope Boundary}
 
-The Lean 4.36.0 package in \texttt{lean/} (\texttt{ZhanHadamard.lean} and \texttt{AuditAxioms.lean}) builds with \texttt{-DwarningAsError=true}, zero external dependencies (pure \texttt{Init} only), zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. All $20$ audited theorems listed in Table~\ref{tab:lean} depend solely on axioms within $\{\mathrm{propext}, \mathrm{Quot.sound}\}$ (zero \texttt{Classical.choice}), with three concrete refutation certificates depending on \emph{no axioms whatsoever}.
+The Lean~4.36.0 package in \texttt{lean/} (pinned by \texttt{lean-toolchain} to \texttt{leanprover/lean4:v4.36.0}, with source files \texttt{ZhanHadamard.lean} and \texttt{AuditAxioms.lean}) compiles with warnings treated as errors (\texttt{-DwarningAsError=true}), zero external dependencies (pure \texttt{Init} only), zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. All $20$ audited theorems listed in Table~\ref{tab:lean} depend solely on axioms within $\{\mathrm{propext}, \mathrm{Quot.sound}\}$ (zero \texttt{Classical.choice}), with three concrete refutation certificates depending on \emph{no axioms whatsoever}.
 
 \emph{Explicit scope boundary:} Because the Lean package is intentionally \texttt{Init}-only (without Mathlib's real/complex analysis or spectral theory), it formalizes the finite-dimensional integer/rational algebraic cores (specifically: universal Cauchy-Schwarz over $\mathrm{Fin}\,n$ and $\mathrm{Fin}\,n \times \mathrm{Fin}\,n$, Lemma~\ref{lem:amgm} and its equality criterion over $\Z$, Lemma~\ref{lem:modulus-dom} and the all-dimension Frobenius inequality over $\Z$, the core trace domination engine $\Tr(\widetilde{M}_1^{m+1}) \le \Tr(\widetilde{M}_1^m M_2)$ over $\Z$, Lemma~\ref{lem:path-resolvent}(ii) for all $d \ge 1$, the algebraic nonnegativity core of Lemma~\ref{lem:dn3}, the concrete $3 \times 3$ and $4$-vector certificates, direct-sum margins, and unboundedness of $(27/25)^r$). The analytic components of the paper (complex-valued spectral calculus, Schatten H\"older, strict convexity of $S_p$, the Stieltjes resolvent integral, Rellich perturbation theory, Karamata's and Laguerre's theorems, and the JLW/GKR critical exponent theorem) are established by human proof in Sections~\ref{sec:positive} to~\ref{sec:kyfan} and cross-checked numerically in Layers~1 to~3, and are \emph{not} formalized in Lean.
 
@@ -847,6 +875,15 @@ C.~A.~McCarthy, $c_p$, \emph{Israel Journal of Mathematics} \textbf{5} (1967), 2
 
 \bibitem{MW1979}
 C.~A.~Micchelli and R.~A.~Willoughby, On functions which preserve the class of Stieltjes matrices, \emph{Linear Algebra and its Applications} \textbf{23} (1979), 141\textendash 156.
+
+\bibitem{PolyaSzego1976}
+G.~P\'olya and G.~Szeg\H{o}, \emph{Problems and Theorems in Analysis II}, Grundlehren der mathematischen Wissenschaften, Vol.~216, Springer, Berlin, 1976.
+
+\bibitem{Simon1981}
+B.~Simon, Pointwise domination of matrices and comparison of $\mathcal{I}_p$ norms, \emph{Pacific Journal of Mathematics} \textbf{97} (1981), no.~2, 471\textendash 475.
+
+\bibitem{Simon2005}
+B.~Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Mathematical Surveys and Monographs, Vol.~120, American Mathematical Society, Providence, RI, 2005.
 
 \end{thebibliography}
 

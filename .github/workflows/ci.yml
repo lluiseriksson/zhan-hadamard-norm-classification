@@ -51,7 +51,7 @@ jobs:
                   raise SystemExit(f"FORBIDDEN_TOKEN_FOUND: {bad}")
           out = Path("audit_out.txt").read_text(encoding="utf-8")
           lines = [l.strip() for l in out.splitlines() if l.strip()]
-          assert len(lines) == 18, f"Expected 18 audited theorems, got {len(lines)}"
+          assert len(lines) == 20, f"Expected 18 audited theorems, got {len(lines)}"
           allowed = {"propext", "Quot.sound"}
           for l in lines:
               if "does not depend on any axioms" in l:
@@ -61,5 +61,5 @@ jobs:
               axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
               extra = axs - allowed
               assert not extra, f"Forbidden axioms {extra} in: {l}"
-          print("LEAN_AUDIT_18_THEOREMS_PASS")
+          print("LEAN_AUDIT_20_THEOREMS_PASS")
           PYEOF

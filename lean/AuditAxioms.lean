@@ -18,3 +18,5 @@ import ZhanHadamard
 #print axioms ZhanHadamard.kyfan_direct_sum_all_k
 #print axioms ZhanHadamard.pow_27_gt_pow_25
 #print axioms ZhanHadamard.tensor_blowup_unbounded
+#print axioms ZhanHadamard.four_vector_all_m_domination
+#print axioms ZhanHadamard.four_vector_p35_strict_gap

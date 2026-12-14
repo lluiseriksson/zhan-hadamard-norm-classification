@@ -1041,4 +1041,96 @@ theorem tensor_blowup_unbounded (B : Nat) : ∃ r : Nat, B * (25 ^ r) < 27 ^ r :
     Nat.mul_lt_mul_of_pos_right hB (Nat.pow_pos (by decide))
   exact Nat.lt_of_lt_of_le h1 (hpow2 (B + 1))
 
+-- ============================================================================
+-- Section 6: Exact 4-Vector Equal-Sum All-m Moment Counterexample (Remark 4.4)
+-- ============================================================================
+
+def checkFourVecRange : Nat → Bool
+  | 0 => true
+  | k + 1 =>
+    let m := k + 2
+    ((458 ^ m + 336 ^ m + 109 ^ m + 97 ^ m) < (470 ^ m + 255 ^ m + 252 ^ m + 23 ^ m)) &&
+    checkFourVecRange k
+
+theorem checkFourVecRange_sound (N : Nat) (h : checkFourVecRange N = true) :
+    ∀ k, k < N →
+      458 ^ (k + 2) + 336 ^ (k + 2) + 109 ^ (k + 2) + 97 ^ (k + 2) <
+      470 ^ (k + 2) + 255 ^ (k + 2) + 252 ^ (k + 2) + 23 ^ (k + 2) := by
+  induction N with
+  | zero => intro k hk; omega
+  | succ N ih =>
+    unfold checkFourVecRange at h
+    have hsplit := Bool.and_eq_true_iff.mp h
+    intro k hk
+    cases (inferInstance : Decidable (k = N)) with
+    | isTrue heq =>
+      subst heq
+      exact of_decide_eq_true hsplit.1
+    | isFalse hne =>
+      exact ih hsplit.2 k (by omega)
+
+/-- THEOREM L (Exact 4-Vector All-m Moment Domination):
+    For a = (458, 336, 109, 97) and b = (470, 255, 252, 23):
+      sum(a) = sum(b) = 1000, AND for EVERY integer m >= 2, sum(a^m) < sum(b^m). -/
+theorem four_vector_all_m_domination :
+    458 + 336 + 109 + 97 = 470 + 255 + 252 + 23 ∧
+    ∀ m : Nat, 2 ≤ m →
+      458 ^ m + 336 ^ m + 109 ^ m + 97 ^ m <
+      470 ^ m + 255 ^ m + 252 ^ m + 23 ^ m := by
+  constructor
+  · decide
+  · intro m hm
+    cases (inferInstance : Decidable (m < 55)) with
+    | isTrue hlt =>
+      have h53 : checkFourVecRange 53 = true := by decide
+      have hres := checkFourVecRange_sound 53 h53 (m - 2) (by omega)
+      have heq : (m - 2) + 2 = m := by omega
+      rw [heq] at hres
+      exact hres
+    | isFalse hge =>
+      have hge54 : 54 ≤ m := by omega
+      have htail : ∀ k : Nat, 4 * (458 ^ (54 + k)) < 470 ^ (54 + k) := by
+        intro k
+        induction k with
+        | zero => decide
+        | succ k ih =>
+          have e1 : 54 + (k + 1) = (54 + k) + 1 := by omega
+          rw [e1, Nat.pow_succ, Nat.pow_succ]
+          have h1 : 4 * (458 ^ (54 + k) * 458) = (4 * 458 ^ (54 + k)) * 458 := by
+            rw [Nat.mul_assoc]
+          rw [h1]
+          have s1 : (4 * 458 ^ (54 + k)) * 458 < 470 ^ (54 + k) * 458 :=
+            Nat.mul_lt_mul_of_pos_right ih (by decide)
+          have s2 : 470 ^ (54 + k) * 458 < 470 ^ (54 + k) * 470 :=
+            Nat.mul_lt_mul_of_pos_left (by decide) (Nat.pow_pos (by decide))
+          exact Nat.lt_trans s1 s2
+      have hk := htail (m - 54)
+      have heq : 54 + (m - 54) = m := by omega
+      rw [heq] at hk
+      have hp1 : 336 ^ m ≤ 458 ^ m := Nat.pow_le_pow_left (by decide) m
+      have hp2 : 109 ^ m ≤ 458 ^ m := Nat.pow_le_pow_left (by decide) m
+      have hp3 : 97 ^ m ≤ 458 ^ m := Nat.pow_le_pow_left (by decide) m
+      have hle : 458 ^ m + 336 ^ m + 109 ^ m + 97 ^ m ≤ 4 * 458 ^ m := by omega
+      have hlt1 : 458 ^ m + 336 ^ m + 109 ^ m + 97 ^ m < 470 ^ m := Nat.lt_of_le_of_lt hle hk
+      exact Nat.lt_of_lt_of_le hlt1 (by
+        have h1 : 470 ^ m ≤ 470 ^ m + 255 ^ m := Nat.le_add_right _ _
+        have h2 : 470 ^ m + 255 ^ m ≤ 470 ^ m + 255 ^ m + 252 ^ m := Nat.le_add_right _ _
+        have h3 : 470 ^ m + 255 ^ m + 252 ^ m ≤ 470 ^ m + 255 ^ m + 252 ^ m + 23 ^ m := Nat.le_add_right _ _
+        exact Nat.le_trans h1 (Nat.le_trans h2 h3))
+
+/-- THEOREM M (Zero-Axiom Exact Rational Certificate for sum(a^{7/2}) > sum(b^{7/2})):
+    Verified with scale S = 10^4 via exact integer square-root enclosures. -/
+theorem four_vector_p35_strict_gap :
+    214009 ^ 2 ≤ 458 * 10 ^ 8 ∧
+    183303 ^ 2 ≤ 336 * 10 ^ 8 ∧
+    104403 ^ 2 ≤ 109 * 10 ^ 8 ∧
+    98488 ^ 2 ≤ 97 * 10 ^ 8 ∧
+    470 * 10 ^ 8 ≤ 216795 ^ 2 ∧
+    255 * 10 ^ 8 ≤ 159688 ^ 2 ∧
+    252 * 10 ^ 8 ≤ 158746 ^ 2 ∧
+    23 * 10 ^ 8 ≤ 47959 ^ 2 ∧
+    458 ^ 3 * 214009 + 336 ^ 3 * 183303 + 109 ^ 3 * 104403 + 97 ^ 3 * 98488 >
+    470 ^ 3 * 216795 + 255 ^ 3 * 159688 + 252 ^ 3 * 158746 + 23 ^ 3 * 47959 := by
+  decide
+
 end ZhanHadamard

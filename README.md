@@ -16,10 +16,10 @@ across all dimensions $n \ge 1$, all Schatten $p$-norms ($p \in [1, \infty]$), a
 
 ## Verification Layers
 
-- **Zero-float exact-Q (`verify/verify_zero_float.py`):** AST signature `(0, 0, 0)` verified by `verify/ast_guard.py`; certifies `C1` through `C6` over `fractions.Fraction` only.
+- **Zero-float exact-Q (`verify/verify_zero_float.py`):** AST signature `(0, 0, 0)` verified by `verify/ast_guard.py`; certifies `C1` through `C8` over `fractions.Fraction` only.
 - **High-precision (`verify/hp_check.py`):** 60-digit `mpmath` verification of the Stieltjes resolvent integral, first-order derivatives, direct-sum Ky Fan refutations, and dimension-3 complex bounds.
 - **Test suite (`tests/test_zhan.py`):** `pytest -W error` including adversarial negative controls.
-- **Lean 4.36.0 (`lean/ZhanHadamard.lean`, `lean/AuditAxioms.lean`):** Pure `Init`-only formalization (`-DwarningAsError=true`, zero `sorry`/`admit`/`native_decide`, 18 audited theorems with axioms within `{propext, Quot.sound}`).
+- **Lean 4.36.0 (`lean/ZhanHadamard.lean`, `lean/AuditAxioms.lean`):** Pure `Init`-only formalization (`-DwarningAsError=true`, zero `sorry`/`admit`/`native_decide`, 20 audited theorems with axioms within `{propext, Quot.sound}`).
 
 ## Quick Run
 

@@ -184,11 +184,31 @@ def check_HP5_HP6() -> None:
     print("HP5_HP6_PASS: 60-digit complex dimension-3 (p>=2) and integer Schatten-p checks verified")
 
 
+
+
+def check_HP7() -> None:
+    # 60-digit check of exact 4-vector a=(458,336,109,97), b=(470,255,252,23) at p=7/2
+    a = [mp.mpf(x) for x in (458, 336, 109, 97)]
+    b = [mp.mpf(x) for x in (470, 255, 252, 23)]
+    ratio_35 = (sum(x ** mp.mpf("3.5") for x in a) / sum(x ** mp.mpf("3.5") for x in b)) ** (mp.mpf(2) / 7)
+    assert abs(ratio_35 - mp.mpf("1.00042806049345")) < mp.mpf("1e-13")
+    # 60-digit large-deviation exponent alpha_* solving H_2(alpha) + alpha = 1
+    H2 = lambda x: -x * mp.log(x, 2) - (1 - x) * mp.log(1 - x, 2)
+    alpha_star = mp.findroot(lambda x: H2(x) + x - 1, mp.mpf("0.227"))
+    assert abs(H2(alpha_star) + alpha_star - 1) < mp.mpf("1e-50")
+    beta_exact = (mp.log(6, 2) - (3 - 2 * alpha_star)) / mp.log(3, 2)
+    beta_holder = mp.log(mp.mpf(27) / 25, 3) / 3
+    assert beta_exact > beta_holder
+    assert abs(beta_exact - mp.mpf("0.0246989383925744")) < mp.mpf("1e-14")
+    print(f"HP7_PASS: 4-vector p=7/2 ratio={mp.nstr(ratio_35, 12)}, LD beta_exact={mp.nstr(beta_exact, 12)}")
+
+
 def main() -> int:
     check_HP1()
     check_HP2_HP3()
     check_HP4()
     check_HP5_HP6()
+    check_HP7()
     print("HP_ALL_PASS")
     return 0
 

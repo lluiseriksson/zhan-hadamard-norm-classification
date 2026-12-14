@@ -574,6 +574,70 @@ def verify_C6() -> None:
     print("C6_PASS: Positive-side exact-Q inequalities verified on deterministic rational suite (n=2..4, m=1..5)")
 
 
+
+
+# ---------------------------------------------------------------------------
+# Certificate C7: Exact integer 4-vector moment counterexample (Remark 4.4)
+#   a = (458, 336, 109, 97), b = (470, 255, 252, 23)
+#   Exact sum(a) = sum(b) = 1000, sum(a^m) < sum(b^m) for ALL integers m >= 2
+#   (verified directly for 2 <= m <= 54, and 470^54 > 4 * 458^54 proves all m >= 54),
+#   while sum(a^(7/2)) > sum(b^(7/2)) certified via exact rational sqrt bounds.
+# ---------------------------------------------------------------------------
+
+def verify_C7() -> None:
+    a = [458, 336, 109, 97]
+    b = [470, 255, 252, 23]
+    assert sum(a) == 1000 and sum(b) == 1000
+    assert a[0] > a[1] > a[2] > a[3] > 0 and b[0] > b[1] > b[2] > b[3] > 0
+    assert b[0] > a[0]
+    # Exact check for 2 <= m <= 54
+    for m in range(2, 55):
+        sa = sum(x ** m for x in a)
+        sb = sum(x ** m for x in b)
+        assert sa < sb, f"m={m}: {sa} >= {sb}"
+    # Tail certificate for ALL m >= 54: 470^54 > 4 * 458^54 => b1^m > 4 a1^m >= sum(a_i^m)
+    assert (b[0] ** 54) > 4 * (a[0] ** 54)
+    # Exact rational certification of sum(a_i^(7/2)) > sum(b_i^(7/2)) using sqrt bounds
+    s_a_lo = Fraction(0)
+    for x in a:
+        r_lo, _ = rational_kth_root_bounds(Fraction(x), 2, 20)
+        s_a_lo += Fraction(x ** 3) * r_lo
+    s_b_hi = Fraction(0)
+    for x in b:
+        _, r_hi = rational_kth_root_bounds(Fraction(x), 2, 20)
+        s_b_hi += Fraction(x ** 3) * r_hi
+    gap = s_a_lo - s_b_hi
+    assert gap > 0
+    print(f"C7_PASS: Exact 4-vector a={a}, b={b}: sum=1000, all m>=2 strict (tail M0=54), p=7/2 gap > {frac_to_dec(gap, 4)}")
+
+
+# ---------------------------------------------------------------------------
+# Certificate C8: Signed (2m+2)-cycle equality hierarchy E_{m+1}(n) < E_m(n)
+# ---------------------------------------------------------------------------
+
+def verify_C8() -> None:
+    for m in (2, 3, 4):
+        n = m + 1
+        A = [[Fraction(0) for _ in range(n)] for _ in range(n)]
+        for i in range(n):
+            A[i][i] = Fraction(1)
+            if i < n - 1:
+                A[i][i + 1] = Fraction(1)
+            else:
+                A[i][0] = Fraction(-1)
+        B = mat_abs(A)
+        C = mat_had(A, B)
+        M1 = mat_mul(C, mat_T(C))
+        M2 = mat_mul(mat_had(A, A), mat_T(mat_had(B, B)))
+        # Equality for all k <= m, strict inequality at k = m + 1
+        for k in range(1, m + 1):
+            assert mat_trace(mat_pow(M1, k)) == mat_trace(mat_pow(M2, k))
+        t1 = mat_trace(mat_pow(M1, m + 1))
+        t2 = mat_trace(mat_pow(M2, m + 1))
+        assert t1 < t2
+    print("C8_PASS: Signed (2m+2)-cycle hierarchy E_{m+1}(m+1) < E_m(m+1) verified for m=2,3,4")
+
+
 def main() -> int:
     verify_C1()
     verify_C2()
@@ -581,6 +645,8 @@ def main() -> int:
     verify_C4()
     verify_C5()
     verify_C6()
+    verify_C7()
+    verify_C8()
     print("ZERO_FLOAT_ALL_PASS")
     return 0
 

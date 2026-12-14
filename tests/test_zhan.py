@@ -176,3 +176,45 @@ def test_adversarial_negative_control_bisect_rejects_bad_bracket():
     cp = [Fraction(-1), Fraction(7), Fraction(-11), Fraction(1)]
     with pytest.raises(AssertionError):
         vzf.bisect_root(cp, Fraction(0), Fraction(81, 400))
+
+
+def test_dim3_modulus_complete_classification():
+    """Verify M_3(C) modulus inequality ||X||_q <= |||X|||_q fails on [1, 2) and (2, 4), holds on {2} u [4, inf]."""
+    # [1, 2): zero-padded 2x2 Hadamard
+    H = np.array([[1.0, 1.0, 0.0], [1.0, -1.0, 0.0], [0.0, 0.0, 0.0]])
+    for q in [1.0, 1.25, 1.5, 1.9]:
+        assert schatten_p(H, q) > schatten_p(np.abs(H), q)
+    # (2, 4): X_sign
+    X = np.array([[0.0, 1.0, -1.0], [1.0, -1.0, 0.0], [-1.0, 0.0, 1.0]])
+    for q in [2.1, 2.5, 3.0, 3.5, 3.9]:
+        assert schatten_p(X, q) > schatten_p(np.abs(X), q)
+    # {2} u [4, inf]: holds on random complex 3x3
+    rng = np.random.default_rng(777)
+    for _ in range(50):
+        Z = rng.normal(size=(3, 3)) + 1j * rng.normal(size=(3, 3))
+        for q in [2.0, 4.0, 4.5, 5.3, 7.0, float("inf")]:
+            assert schatten_p(Z, q) <= schatten_p(np.abs(Z), q) * (1.0 + 1e-11)
+
+
+def test_signed_cycle_equality_hierarchy():
+    """Verify E_{m+1}(m+1) < E_m(m+1) via signed (2m+2)-cycle witnesses for m = 2, 3, 4."""
+    for m in [2, 3, 4]:
+        n = m + 1
+        A = np.zeros((n, n))
+        for i in range(n):
+            A[i, i] = 1.0
+            A[i, (i + 1) % n] = 1.0 if i < n - 1 else -1.0
+        M1, M2 = zhan_matrices(A, np.abs(A))
+        for k in range(1, m + 1):
+            assert np.isclose(schatten_p(M1, k), schatten_p(M2, k), rtol=1e-12)
+        assert schatten_p(M1, m + 1) < schatten_p(M2, m + 1) - 1e-6
+
+
+def test_exact_4vector_moment_witness():
+    """Verify exact integer 4-vector witness a=(458,336,109,97), b=(470,255,252,23)."""
+    a = np.array([458, 336, 109, 97], dtype=float)
+    b = np.array([470, 255, 252, 23], dtype=float)
+    assert np.sum(a) == np.sum(b) == 1000.0
+    for m in range(2, 15):
+        assert np.sum(a ** m) < np.sum(b ** m)
+    assert np.sum(a ** 3.5) > np.sum(b ** 3.5)
